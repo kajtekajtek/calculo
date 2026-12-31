@@ -64,7 +64,7 @@ Notowania i kursy odświeżają się przy starcie aplikacji, po każdym imporcie
 
 ## Ograniczenia
 
-- Brak obsługi sprzedaży i wypłat. Zakres: wpłaty, zakupy, dywidendy i odsetki.
+- Brak obsługi sprzedaży i wypłat. Zakres: wpłaty, zakupy, dywidendy i odsetki wraz z pobranym od nich podatkiem.
 - Brak sald początkowych: historia musi zaczynać się od pierwszej wpłaty.
 - Jeden użytkownik, jedno hasło.
 - Brak HTTPS i brak gotowego wdrożenia poza siecią domową.

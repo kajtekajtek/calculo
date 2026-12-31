@@ -7,7 +7,7 @@ import java.util.List;
 /** Result of parsing an XTB export: one account per XLSX, plus rows that could not be understood. */
 public record ParsedExport(List<ParsedAccount> accounts, List<ImportProblem> problems) {
 
-    public enum OperationType { DEPOSIT, PURCHASE, DIVIDEND, INTEREST, INTEREST_TAX }
+    public enum OperationType { DEPOSIT, PURCHASE, DIVIDEND, WITHHOLDING_TAX, INTEREST, INTEREST_TAX }
 
     public record CashOperation(String externalId, OperationType type, String ticker, String instrumentName,
                                 String category, Instant occurredAt, BigDecimal amountPln, String positionId,

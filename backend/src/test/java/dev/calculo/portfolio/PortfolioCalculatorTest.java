@@ -135,6 +135,17 @@ class PortfolioCalculatorTest {
     }
 
     @Test
+    void withholdingTaxLowersCashAndGainButNotContributions() {
+        List<OperationRow> ops = new ArrayList<>(basicOps());
+        ops.add(op("xtb:IKE", OperationType.WITHHOLDING_TAX, "AAA.DE", "2026-04-01", "-1.50", null, null, null));
+        PortfolioView v = PortfolioCalculator.view(inputs(List.of(IKE), ops), "all");
+        assertMoney(row(v, "cash").value(), "108.50");
+        assertMoney(v.summary().contributions(), "1000");
+        assertMoney(v.summary().gain(), "108.50");
+        assertMoney(row(v, "AAA.DE").gainPct(), "11.11");
+    }
+
+    @Test
     void sharesSumToHundredAndPositionsAreSortedDescending() {
         List<OperationRow> ops = new ArrayList<>(basicOps());
         ops.add(buy("xtb:IKE", "BBB.PL", "2026-03-05", "30", "p2", "1"));

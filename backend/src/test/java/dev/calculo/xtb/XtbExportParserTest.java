@@ -95,12 +95,13 @@ class XtbExportParserTest {
                 .cash("Dividend", "Alpha", "AAA.DE", "ETF", T, 3.0, 3L, "AAA.DE dividend", "IKE", null)
                 .cash("Free funds interest", "", "", "", T, 0.4, 4L, "interest", "IKE", null)
                 .cash("Free funds interest tax", "", "", "", T, -0.1, 5L, "tax", "IKE", null)
+                .cash("Withholding tax", "Alpha", "AAA.DE", "ETF", T, -0.45, 6L, "AAA.DE tax", "IKE", null)
                 .build();
         ParsedExport p = parse("a.xlsx", file);
         assertThat(p.problems()).isEmpty();
         assertThat(p.accounts().get(0).operations()).extracting(CashOperation::type).containsExactly(
                 OperationType.DEPOSIT, OperationType.DEPOSIT, OperationType.DIVIDEND,
-                OperationType.INTEREST, OperationType.INTEREST_TAX);
+                OperationType.INTEREST, OperationType.INTEREST_TAX, OperationType.WITHHOLDING_TAX);
     }
 
     @Test

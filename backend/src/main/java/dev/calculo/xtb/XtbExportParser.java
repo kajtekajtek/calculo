@@ -232,6 +232,7 @@ public final class XtbExportParser {
             case "deposit", "ike deposit" -> OperationType.DEPOSIT;
             case "stock purchase" -> OperationType.PURCHASE;
             case "dividend" -> OperationType.DIVIDEND;
+            case "withholding tax" -> OperationType.WITHHOLDING_TAX;
             case "free funds interest" -> OperationType.INTEREST;
             case "free funds interest tax" -> OperationType.INTEREST_TAX;
             default -> null;

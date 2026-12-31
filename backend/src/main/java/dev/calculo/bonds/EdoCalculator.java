@@ -13,7 +13,7 @@ import java.util.function.Function;
 /** Pure calculator of the value of a single 10-year EDO bond (nominal 100 PLN). */
 public final class EdoCalculator {
 
-    private static final int TERM_YEARS = 10;
+    static final int TERM_YEARS = 10;
     private static final BigDecimal NOMINAL = new BigDecimal("100.00");
     private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
 
